@@ -3,17 +3,17 @@
 <head data-page-node-id="TgllWk3QXFozfnFf5hMRF1">
 <meta charset="UTF-8" data-page-node-id="6nFh3a9H2nA8Rr2J9TIfk4" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="uZPnCXasXGND1urTb27Glh" />
-<title>图论吞枣实验室 · 企业官网</title>
+<title>图论吞枣实验室 The TLT Labs</title>
 {% load static %}
 <link rel="icon" type="image/png" href="{% static 'pages/favicon.png' %}">
 <link rel="apple-touch-icon" href="{% static 'pages/favicon.png' %}">
 <meta
     name="keywords"
-    content="图论吞枣实验室, The TLT Labs, 图论吞枣, 计算机科学, 知识科普，产品市场验证, PMF, DEMO, 共创社群"
+    content="The TLT Labs, 计算机科学, 知识科普，产品市场验证, PMF, DEMO, 共创社群"
 >
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="计算机科普创新平台" data-page-node-id="2zh8I87al1MljW7nnn7aIs" />
+<meta name="description" content=作品集 data-page-node-id="2zh8I87al1MljW7nnn7aIs" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'self' 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src 'self' blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link
         rel="canonical"
@@ -263,6 +263,26 @@
   .foot-social { display: flex; gap: 14px; }
   .foot-social a { color: #8b90a0; font-size: 14px; }
   .foot-social a:hover { color: #fff; }
+  .wechat-link { position: relative; }
+  .wechat-qr {
+    position: absolute; left: 50%; bottom: calc(100% + 12px);
+    transform: translateX(-50%) translateY(6px);
+    background: #fff; padding: 8px; border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    z-index: 20;
+  }
+  .wechat-qr::after {
+    content: ""; position: absolute; left: 50%; top: 100%;
+    transform: translateX(-50%);
+    border: 6px solid transparent; border-top-color: #fff;
+  }
+  .wechat-qr img { display: block; width: 150px; height: 150px; aspect-ratio: 1 / 1; object-fit: contain; }
+  .wechat-link:hover .wechat-qr,
+  .wechat-link:focus-visible .wechat-qr {
+    opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+  }
   .foot-icp {
     text-align: center; padding: 16px 0 24px; font-size: 12px; color: #6b7080;
   }
@@ -293,8 +313,8 @@
   <div class="wrap nav" data-page-node-id="FxsbAJSDZdPE22233LC8Rb">
     <a href="#" class="logo" data-page-node-id="vozdjopeftyLU5eZ1Sj9kE"><img src="{% static 'pages/Artboard.png' %}" data-page-node-id="4FQJexMrV4ot9y3ljKAzJ9" />图论吞枣实验室 - The TLT Labs</a>
     <nav class="menu" data-page-node-id="lor7TndLSQlcKOkYvgRpcm">
-      <a href="#about" data-page-node-id="03KdIHMwHOJiOIbBB21gAq">公司简介</a>
-      <a href="mailto:xueyanwang@thetltlabs.com" data-page-node-id="11QDR5CYfGYubGhZl2MuxB">联系我们</a>
+      <a href="#projects" data-page-node-id="03KdIHMwHOJiOIbBB21gAq">PORTFOLIO</a>
+      <a href="mailto:xueyanw@alumni.cmu.edu" data-page-node-id="11QDR5CYfGYubGhZl2MuxB">CONTACT</a>
     </nav>
   </div>
 </header>
@@ -343,8 +363,7 @@
 <section id="gallery">
   <div class="wrap">
     <div class="section-head">
-      <h3>了解最新的行业活动</h3>
-      <p>Hackathon, Conferences, Workshops</p>
+      <h3>Hackathon Collections (Update Monthly)</h3>
     </div>
     <ul class="activity-list">
       {% for activity in activities %}
@@ -357,10 +376,9 @@
 
       </li>
       {% empty %}
-      <li class="activity-empty">暂无活动，敬请期待</li>
+      <li class="activity-empty">No Activities</li>
       {% endfor %}
     </ul>
-    <a href="mailto:xueyanwang@thetltlabs.com" class="activity-contact">联系我们帮你寻找伙伴</a>
   </div>
 </section>
 
@@ -376,18 +394,19 @@
       </div>
     </div>
     <div class="foot-bottom" data-page-node-id="P2BQfPE5q1TNbl07s65HQ5">
-      <span data-page-node-id="wOzjZlE9OaELkuTlmLhiKk">© 2026 图论吞枣信息技术（上海）有限责任公司 保留所有权利</span>
+<!--      <span data-page-node-id="wOzjZlE9OaELkuTlmLhiKk">© 2026 图论吞枣信息技术（上海）有限责任公司 保留所有权利</span>-->
       <div class="foot-social" data-page-node-id="B51hy6ufNWDTEdhAGH2kAK">
         <a href="#" aria-label="微博" data-page-node-id="TVCeHePU6ZP1W5F2kCFUUP">小红书</a>
-        <a href="#" aria-label="微信" data-page-node-id="oOkFW7Qshk1vfgyt355m4u">公众号</a>
-        <a href="#" aria-label="领英" data-page-node-id="8I2Y4qLZlJDql7WB2r62df">LinkedIn</a>
+        <a href="https://www.zhihu.com/people/zhimrw5ib8" aria-label="微博" data-page-node-id="TVCeHePU6ZP1W5F2kCFUUP">知乎</a>
+        <a href="#" class="wechat-link" aria-label="微信" data-page-node-id="oOkFW7Qshk1vfgyt355m4u">公众号</a>
+        <a href="https://www.linkedin.com/in/xueyan-ww/" aria-label="领英" data-page-node-id="8I2Y4qLZlJDql7WB2r62df">LinkedIn</a>
       </div>
     </div>
-    <div class="foot-icp">
-      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备2026043491号-1</a>
-      <span class="dot">|</span>
-      <a href="http://www.beian.gov.cn/" target="_blank" rel="noopener noreferrer">沪公网安备 31010502008134号</a>
-    </div>
+<!--    <div class="foot-icp">-->
+<!--      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">沪ICP备2026043491号-1</a>-->
+<!--      <span class="dot">|</span>-->
+<!--      <a href="http://www.beian.gov.cn/" target="_blank" rel="noopener noreferrer">沪公网安备 31010502008134号</a>-->
+<!--    </div>-->
   </div>
 </footer>
 
