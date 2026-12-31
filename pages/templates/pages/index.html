@@ -1,15 +1,15 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="zh-CN" data-page-node-id="OKfAwgByIcXTO6Z75EZPjJ">
 <head data-page-node-id="TgllWk3QXFozfnFf5hMRF1">
 <meta charset="UTF-8" data-page-node-id="6nFh3a9H2nA8Rr2J9TIfk4" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="uZPnCXasXGND1urTb27Glh" />
-<title>图论吞枣实验室 The TLT Labs</title>
-{% load static %}
+<title>The TLT Lab</title>
 <link rel="icon" type="image/png" href="{% static 'pages/favicon.png' %}">
 <link rel="apple-touch-icon" href="{% static 'pages/favicon.png' %}">
 <meta
     name="keywords"
-    content="The TLT Labs, 计算机科学, 知识科普，产品市场验证, PMF, DEMO, 共创社群"
+    content="Developer Community"
 >
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="no-referrer">
@@ -23,11 +23,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" data-page-node-id="2JO95ctiPnRlVb7ssoioFp" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-page-node-id="L4oNz0UKgI1aQ8JcJU6bd6" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" data-page-node-id="ECynZwkAt1weMYLCz7odDC" />
+<link rel="stylesheet" href="{% static 'pages/css/scene.css' %}">
+<script type="importmap">
+  {
+    "imports": {
+      "three": "{% static 'pages/js/three.module.js' %}"
+    }
+  }
+</script>
 <style>
   :root {
-    /*--bg: #000000FF;*/
-    --bg: #212020;
-    --bg-soft: #212020;
+    --bg: #ffffff;
+    --bg-soft: #ffffff;
     --ink: #111318;
     --ink-soft: #ffffff;
     --line: #e7e9ee;
@@ -63,9 +70,9 @@
     display: flex; align-items: center; justify-content: space-between;
     height: 68px;
   }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: 0.5px; color: #fff; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: 0.5px; color: #00000f; }
   .logo img { height: 36px; width: auto; border-radius: 8px; }
-  .menu { display: flex; align-items: center; gap: 34px; font-size: 15px; color: rgba(255, 255, 255, 0.7); }
+  .menu { display: flex; align-items: center; gap: 34px; font-size: 15px; color: rgba(255,255,255); }
   .menu a { transition: color .2s; }
   .menu a:hover { color: #fff; }
   .nav-cta { display: flex; align-items: center; gap: 14px; }
@@ -129,16 +136,14 @@
     border-bottom: none;
   }
   .activity-list h3 {
-    font-size: 14px; font-weight: 600; color: #fff; margin: 0; line-height: 1.5;
+    font-size: 14px; font-weight: 600; color: #000000; margin: 0; line-height: 1.5;
   }
-  .activity-list h3 a {
-    color: #fff; text-decoration: none;
-  }
+
   .activity-list h3 a:hover {
     text-decoration: underline;
   }
   .activity-list p {
-    font-size: 12px; color: rgba(255, 255, 255, 0.7); line-height: 1.6;
+    font-size: 12px; color: rgba(0, 0, 0); line-height: 1.6;
   }
   .activity-empty { text-align: center; padding: 60px 20px; color: rgba(255,255,255,0.5); font-size: 16px; }
   .activity-contact {
@@ -170,7 +175,7 @@
   }
 
   /* ===== 项目轮播 ===== */
-  .video-band { background: var(--bg-soft); overflow: hidden;}
+  .video-band { background: var(--bg); overflow: hidden;}
   .carousel {
     display: flex; gap: 24px;
     overflow-x: auto; scroll-snap-type: x proximity;
@@ -328,7 +333,7 @@
 <!-- ===== 页眉 ===== -->
 <header class="site" data-page-node-id="xLowUoQ3OCUkYD9ZQRgHlN">
   <div class="wrap nav" data-page-node-id="FxsbAJSDZdPE22233LC8Rb">
-    <a href="#" class="logo" data-page-node-id="vozdjopeftyLU5eZ1Sj9kE"><img src="{% static 'pages/Artboard.png' %}" data-page-node-id="4FQJexMrV4ot9y3ljKAzJ9" />图论吞枣实验室 - The TLT Labs</a>
+    <a href="#" class="logo" data-page-node-id="vozdjopeftyLU5eZ1Sj9kE"><img src="{% static 'pages/Artboard.png' %}" data-page-node-id="4FQJexMrV4ot9y3ljKAzJ9" />The TLT Lab</a>
     <nav class="menu" data-page-node-id="lor7TndLSQlcKOkYvgRpcm">
       <a href="#projects" data-page-node-id="03KdIHMwHOJiOIbBB21gAq">PORTFOLIO</a>
       <a href="mailto:xueyanw@alumni.cmu.edu" data-page-node-id="11QDR5CYfGYubGhZl2MuxB">CONTACT</a>
@@ -337,9 +342,14 @@
 </header>
 
 <!-- ===== Hero ===== -->
-<section class="hero" id="about" data-page-node-id="98MkboJ4kDnuMHVEnvjET4">
-  {% include "pages/iframe.html" %}
+<!--<section class="hero" id="about" data-page-node-id="98MkboJ4kDnuMHVEnvjET4">-->
+<!--  {% include "pages/iframe.html" %}-->
+<!--</section>-->
+
+<section class="scene-panel" aria-label="Three.js 3D 场景">
+  <canvas id="three-canvas" role="img" aria-label="一个自动旋转并跟随鼠标倾斜的蓝色立方体"></canvas>
 </section>
+<script type="module" src="{% static 'pages/js/scene.js' %}"></script>
 
 <!-- ===== 项目展示 ===== -->
 <section class="video-band" id="projects">
