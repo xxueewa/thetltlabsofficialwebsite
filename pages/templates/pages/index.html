@@ -123,7 +123,73 @@
   .section-head h3 { font-size: 17px; color: var(--ink-soft); font-weight: 700; letter-spacing: -0.5px; margin: 0 0 12px; }
   .section-head p { color: var(--ink-soft); font-size: 17px; margin: 0; line-height: 1.6; }
 
-  /* ===== 活动列表 ===== */
+  /* ---------- 单张卡片 ---------- */
+  .carousel-slide {
+    background: #fff;
+    border-radius: 12px;
+    /*box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);*/
+    overflow: hidden;
+  }
+
+  /* 内层 wrap：两列 grid，视频 1.8 : 文案 1
+     用 .carousel-slide > .wrap 限定作用范围，
+     避免污染外层同名 .wrap */
+  .carousel-slide > .wrap {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+    padding: 24px;
+  }
+
+  /* ---------- 左列：视频 ---------- */
+  .video-feature {
+    min-width: 0;              /* 防止 video 固有尺寸撑破 grid 轨道 */
+  }
+
+  .video-feature video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;      /* 高度自适应，保持比例 */
+    object-fit: cover;
+    border-radius: 8px;
+    background: #000;
+  }
+
+  /* ---------- 右列：文案 ---------- */
+  .description-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 0;
+  }
+
+  .description-card h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .description-card p {
+    font-size: 14px;
+    font-weight: 400;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  /* ---------- 窄屏降级：上下堆叠 ---------- */
+  @media (max-width: 768px) {
+    .carousel-slide > .wrap {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 16px;
+    }
+  }
+
   .activity-list {
     display: flex; flex-direction: column; gap: 12px;
     list-style: none; padding: 0; margin: 0 0 24px;
