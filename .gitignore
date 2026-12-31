@@ -229,3 +229,5 @@ media/
 .env*
 
 node_modules/
+
+staticfiles/
