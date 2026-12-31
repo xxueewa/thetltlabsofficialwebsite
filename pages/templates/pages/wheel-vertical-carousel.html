@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Wheel 竖版轮播示例</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "PingFang SC", sans-serif;
+    background: #f5f5f5;
+  }
+
+  /* 视口：固定高度，超出隐藏 */
+  .carousel {
+    position: relative;
+    width: 480px;
+    height: 320px;
+    margin: 60px auto;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  /* 轨道：纵向排列，靠 transform 平移 */
+  .carousel-track {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .slide {
+    flex: 0 0 100%;           /* 每页占满视口高度 */
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: #fff;
+    user-select: none;
+  }
+  .slide:nth-child(1) { background: #3b82f6; }
+  .slide:nth-child(2) { background: #10b981; }
+  .slide:nth-child(3) { background: #f59e0b; }
+  .slide:nth-child(4) { background: #ef4444; }
+
+  .hint { text-align: center; color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="carousel" id="carousel">
+  <div class="carousel-track" id="track">
+    <div class="slide">1</div>
+    <div class="slide">2</div>
+    <div class="slide">3</div>
+    <div class="slide">4</div>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+<p class="hint">鼠标悬停在卡片上滚动滚轮 / 触摸板双指滑动，切换页面</p>
+
+<script>
+(function () {
+  const carousel = document.getElementById('carousel');
+  const track = document.getElementById('track');
+  const dotsBox = document.getElementById('dots');
+  const total = track.children.length;
+
+  let index = 0;        // 当前页
+  let animating = false; // 过渡动画期间锁死，防止连续触发
+  let acc = 0;           // wheel 位移累加器（触摸板小步长需要累积）
+
+  // 生成指示点
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsBox.appendChild(d);
+  }
+  const dots = dotsBox.children;
+
+  function goTo(next) {
+    index = Math.max(0, Math.min(total - 1, next));
+    track.style.transform = 'translateY(-' + index * 100 + '%)';
+    for (let i = 0; i < total; i++) dots[i].classList.toggle('active', i === index);
+  }
+
+  // 核心：wheel 事件（鼠标滚轮 + 触摸板双指滑动都走这里）
+  carousel.addEventListener('wheel', function (e) {
+    e.preventDefault();               // 阻止页面整体滚动（需 passive: false）
+    if (animating) return;
+
+    acc += e.deltaY;                  // 累积位移，触摸板会连续触发小 delta
+    const THRESHOLD = 50;             // 触发翻页的阈值
+
+    if (acc > THRESHOLD) {
+      goTo(index + 1);
+      lock();
+    } else if (acc < -THRESHOLD) {
+      goTo(index - 1);
+      lock();
+    }
+  }, { passive: false });             // preventDefault 必须显式关闭 passive
+
+  function lock() {
+    animating = true;
+    acc = 0;
+    setTimeout(() => { animating = false; }, 500); // 与 CSS transition 时长对应
+  }
+
+  // 触屏支持：pointer 事件（手指 + 鼠标按住拖动通用）
+  let startY = null;
+  carousel.addEventListener('pointerdown', e => { startY = e.clientY; });
+  carousel.addEventListener('pointerup', e => {
+    if (startY === null) return;
+    const dy = e.clientY - startY;
+    if (dy < -40) goTo(index + 1);    // 上滑 → 下一页
+    else if (dy > 40) goTo(index - 1); // 下滑 → 上一页
+    startY = null;
+  });
+})();
+</script>
+</body>
+</html>
