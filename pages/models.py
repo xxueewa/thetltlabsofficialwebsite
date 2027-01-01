@@ -12,7 +12,7 @@ class Activity(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["start_date"]
+        ordering = ["-end_date"]
         verbose_name = "活动"
         verbose_name_plural = "活动"
 

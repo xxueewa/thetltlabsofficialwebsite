@@ -227,3 +227,7 @@ media/
 /.idea/website.iml
 .vercel
 .env*
+
+node_modules/
+
+staticfiles/

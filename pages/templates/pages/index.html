@@ -1,20 +1,20 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="zh-CN" data-page-node-id="OKfAwgByIcXTO6Z75EZPjJ">
 <head data-page-node-id="TgllWk3QXFozfnFf5hMRF1">
 <meta charset="UTF-8" data-page-node-id="6nFh3a9H2nA8Rr2J9TIfk4" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="uZPnCXasXGND1urTb27Glh" />
-<title>图论吞枣实验室 The TLT Labs</title>
-{% load static %}
+<title>The TLT Lab</title>
 <link rel="icon" type="image/png" href="{% static 'pages/favicon.png' %}">
 <link rel="apple-touch-icon" href="{% static 'pages/favicon.png' %}">
 <meta
     name="keywords"
-    content="The TLT Labs, 计算机科学, 知识科普，产品市场验证, PMF, DEMO, 共创社群"
+    content="Developer Community"
 >
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content=作品集 data-page-node-id="2zh8I87al1MljW7nnn7aIs" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'self' 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src 'self' blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'self' 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src 'self' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src 'self' blob: data: https://uvziowhnmooa7o1j.public.blob.vercel-storage.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src 'self' blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link
         rel="canonical"
         href="https://tltz.org/"
@@ -23,13 +23,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" data-page-node-id="2JO95ctiPnRlVb7ssoioFp" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-page-node-id="L4oNz0UKgI1aQ8JcJU6bd6" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" data-page-node-id="ECynZwkAt1weMYLCz7odDC" />
+<link rel="stylesheet" href="{% static 'pages/css/scene.css' %}">
+<link rel="stylesheet" href="{% static 'pages/css/gallery.css' %}">
+<script type="importmap">
+  {
+    "imports": {
+      "three": "{% static 'pages/js/three.module.js' %}"
+    }
+  }
+</script>
 <style>
   :root {
-    /*--bg: #000000FF;*/
-    --bg: #212020;
-    --bg-soft: #212020;
-    --ink: #111318;
-    --ink-soft: #ffffff;
+    --bg: #ffffff;
+    --bg-soft: #ffffff;
+    --ink: #000000;
+    --ink-soft: #000000;
     --line: #e7e9ee;
     --brand: #1f5eff;
     --brand-dark: #1747c9;
@@ -63,9 +71,9 @@
     display: flex; align-items: center; justify-content: space-between;
     height: 68px;
   }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: 0.5px; color: #fff; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: 0.5px; color: #00000f; }
   .logo img { height: 36px; width: auto; border-radius: 8px; }
-  .menu { display: flex; align-items: center; gap: 34px; font-size: 15px; color: rgba(255, 255, 255, 0.7); }
+  .menu { display: flex; align-items: center; gap: 34px; font-size: 15px; color: rgba(255,255,255); }
   .menu a { transition: color .2s; }
   .menu a:hover { color: #fff; }
   .nav-cta { display: flex; align-items: center; gap: 14px; }
@@ -115,7 +123,73 @@
   .section-head h3 { font-size: 17px; color: var(--ink-soft); font-weight: 700; letter-spacing: -0.5px; margin: 0 0 12px; }
   .section-head p { color: var(--ink-soft); font-size: 17px; margin: 0; line-height: 1.6; }
 
-  /* ===== 活动列表 ===== */
+  /* ---------- 单张卡片 ---------- */
+  .carousel-slide {
+    background: #fff;
+    border-radius: 12px;
+    /*box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);*/
+    overflow: hidden;
+  }
+
+  /* 内层 wrap：两列 grid，视频 1.8 : 文案 1
+     用 .carousel-slide > .wrap 限定作用范围，
+     避免污染外层同名 .wrap */
+  .carousel-slide > .wrap {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+    padding: 24px;
+  }
+
+  /* ---------- 左列：视频 ---------- */
+  .video-feature {
+    min-width: 0;              /* 防止 video 固有尺寸撑破 grid 轨道 */
+  }
+
+  .video-feature video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;      /* 高度自适应，保持比例 */
+    object-fit: cover;
+    border-radius: 8px;
+    background: #000;
+  }
+
+  /* ---------- 右列：文案 ---------- */
+  .description-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 0;
+  }
+
+  .description-card h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .description-card p {
+    font-size: 14px;
+    font-weight: 400;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  /* ---------- 窄屏降级：上下堆叠 ---------- */
+  @media (max-width: 768px) {
+    .carousel-slide > .wrap {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 16px;
+    }
+  }
+
   .activity-list {
     display: flex; flex-direction: column; gap: 12px;
     list-style: none; padding: 0; margin: 0 0 24px;
@@ -129,16 +203,14 @@
     border-bottom: none;
   }
   .activity-list h3 {
-    font-size: 14px; font-weight: 600; color: #fff; margin: 0; line-height: 1.5;
+    font-size: 14px; font-weight: 600; color: #000000; margin: 0; line-height: 1.5;
   }
-  .activity-list h3 a {
-    color: #fff; text-decoration: none;
-  }
+
   .activity-list h3 a:hover {
     text-decoration: underline;
   }
   .activity-list p {
-    font-size: 12px; color: rgba(255, 255, 255, 0.7); line-height: 1.6;
+    font-size: 12px; color: rgba(0, 0, 0); line-height: 1.6;
   }
   .activity-empty { text-align: center; padding: 60px 20px; color: rgba(255,255,255,0.5); font-size: 16px; }
   .activity-contact {
@@ -168,64 +240,6 @@
     position: relative;
     z-index: 1;
   }
-
-  /* ===== 项目轮播 ===== */
-  .video-band { background: var(--bg-soft); overflow: hidden;}
-  .carousel {
-    display: flex; gap: 24px;
-    overflow-x: auto; scroll-snap-type: x proximity;
-    -webkit-overflow-scrolling: touch;
-    padding: 0;
-    scrollbar-width: none; cursor: grab; user-select: none;
-    scroll-behavior: auto;
-  }
-  .carousel::-webkit-scrollbar { display: none; }
-  .carousel.is-dragging { cursor: grabbing; scroll-snap-type: none; }
-  .carousel.is-dragging .video-feature video { pointer-events: none; }
-
-  .carousel-slide {
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-    display: flex; align-items: center;
-  }
-  .video-grid { display: grid; grid-template-columns: 1.8fr 1fr; gap: 22px; align-items: stretch; width: 100%;}
-  .video-feature {
-    border-radius: var(--radius); overflow: hidden; position: relative;
-    background: var(--bg-soft); aspect-ratio: 4 / 3;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .video-feature video { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-  .video-side {
-    display: flex; flex-direction: column; gap: 22px;
-  }
-  .video-side .side-card {
-    flex: 1; border-radius: var(--radius); overflow: hidden; position: relative;
-    background: var(--bg-soft); padding: 28px 24px;
-    display: flex; flex-direction: column; justify-content: center;
-    transition: transform .3s ease;
-    min-height: 0;
-  }
-  .video-side .side-card:hover { transform: translateY(-4px); }
-  .video-side .side-card .ico {
-    width: 44px; height: 44px; border-radius: 12px; margin-bottom: 16px;
-    display: grid; place-items: center; font-size: 20px;
-    background: rgba(31, 94, 255, 0.10); color: var(--brand);
-  }
-  .video-side .side-card h1 { font-size: 17px; color: var(--ink-soft); font-weight: 600; margin-bottom: 8px; }
-  .video-side .side-card p { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
-  .video-side .side-card button {
-    margin-top: 16px; padding: 10px 24px; border-radius: 8px;
-    background: var(--brand); color: #fff; border: none; font-size: 14px;
-    font-weight: 500; cursor: pointer; transition: all .2s;
-  }
-  .video-side .side-card button:hover { background: var(--brand-dark); transform: translateY(-2px); }
-  .video-overlay {
-    position: absolute; left: 16px; bottom: 16px; color: #fff; z-index: 2;
-    width: 100%;
-    padding: 40px 20px 16px; left: 0; bottom: 0;
-  }
-  .video-overlay b { display: block; font-size: 16px; }
-  .video-overlay span { font-size: 13px; opacity: 0.85; }
 
   /* ===== 服务/数据块 ===== */
   .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -328,7 +342,7 @@
 <!-- ===== 页眉 ===== -->
 <header class="site" data-page-node-id="xLowUoQ3OCUkYD9ZQRgHlN">
   <div class="wrap nav" data-page-node-id="FxsbAJSDZdPE22233LC8Rb">
-    <a href="#" class="logo" data-page-node-id="vozdjopeftyLU5eZ1Sj9kE"><img src="{% static 'pages/Artboard.png' %}" data-page-node-id="4FQJexMrV4ot9y3ljKAzJ9" />图论吞枣实验室 - The TLT Labs</a>
+    <a href="#" class="logo" data-page-node-id="vozdjopeftyLU5eZ1Sj9kE"><img src="{% static 'pages/Artboard.png' %}" data-page-node-id="4FQJexMrV4ot9y3ljKAzJ9" />The TLT Lab</a>
     <nav class="menu" data-page-node-id="lor7TndLSQlcKOkYvgRpcm">
       <a href="#projects" data-page-node-id="03KdIHMwHOJiOIbBB21gAq">PORTFOLIO</a>
       <a href="mailto:xueyanw@alumni.cmu.edu" data-page-node-id="11QDR5CYfGYubGhZl2MuxB">CONTACT</a>
@@ -337,60 +351,54 @@
 </header>
 
 <!-- ===== Hero ===== -->
-<section class="hero" id="about" data-page-node-id="98MkboJ4kDnuMHVEnvjET4">
-  {% include "pages/iframe.html" %}
+<section class="scene-panel" aria-label="Three.js 3D 场景">
+  <canvas id="three-canvas" role="img" aria-label="一个自动旋转并跟随鼠标倾斜的蓝色立方体"></canvas>
 </section>
+<script type="module" src="{% static 'pages/js/scene.js' %}"></script>
 
 <!-- ===== 项目展示 ===== -->
-<section class="video-band" id="projects">
-  <div class="carousel" id="projectCarousel">
-    {% for project in projects %}
-    <div class="carousel-slide">
-      <div class="wrap">
-        <div class="video-grid">
-          <div class="video-feature">
-            <video muted loop playsinline autoplay controls>
-              {% if localdev %}
-              <source src="{{ project.link }}" type="video/mp4">
-              {% else %}
-              <source src="{{ project.video }}" type="video/mp4" />
-              {% endif %}
-            </video>
-          </div>
-          <div class="video-side">
-            <div class="side-card">
+<section id="gallery">
+  <div class="wrap">
+    <ul class="activity-list">
+      {% for project in projects %}
+      <li>
+        <div class="carousel-slide">
+          <div class="wrap">
+            <div class="video-feature">
+              <video muted loop playsinline autoplay controls>
+                {% if localdev %}
+                <source src="{{ project.link }}" type="video/mp4">
+                {% else %}
+                <source src="{{ project.video }}" type="video/mp4" />
+                {% endif %}
+              </video>
+            </div>
+            <div class="description-card">
               <h1>{{ project.title }}</h1>
               <p>{{ project.description }}</p>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-    {% empty %}
-    <div class="carousel-slide">
-      <div class="wrap" style="text-align: center; padding: 60px 20px; color: rgba(255,255,255,0.5);">
-        <p>暂无项目，请在后台添加</p>
-      </div>
-    </div>
-    {% endfor %}
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
 
-<!-- ===== 活动列表 ===== -->
-<section id="gallery">
+<!-- ===== 其他项目列表 ===== -->
+<section id="project list">
   <div class="wrap">
     <div class="section-head">
-      <h3>Hackathon Collections (Update Monthly)</h3>
+      <h3>Other Projects</h3>
     </div>
     <ul class="activity-list">
       {% for activity in activities %}
       <li>
         <h3>
-          <a href="{{activity.link}}">
+          <a>
             {{ activity.title }}   {{activity.start_date}} - {{ activity.end_date }}
           </a>
         </h3>
-
       </li>
       {% empty %}
       <li class="activity-empty">No Activities</li>
@@ -447,10 +455,10 @@
   var carousel = document.getElementById('projectCarousel');
   if (!carousel) return;
 
-  var isDragging = false, startX = 0, scrollLeft = 0, rafId = null, targetScroll = 0;
+  var isDragging = false, startY = 0, scrollTop = 0, rafId = null, targetScroll = 0;
 
   function updateScroll() {
-    carousel.scrollLeft = targetScroll;
+    carousel.scrollTop = targetScroll;
     rafId = null;
   }
 
